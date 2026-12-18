@@ -167,7 +167,7 @@ Two compilers are installed side by side, which is why `package.json` looks unus
 
 | Dependency | Resolves to | Provides |
 | --- | --- | --- |
-| `@typescript/native` | `typescript@7` | `tsc` — used by `npm run build` and `npm run typecheck` |
+| `@typescript/native` | `typescript@7.1` | `tsc` — used by `npm run build` and `npm run typecheck` |
 | `typescript` | `@typescript/typescript6@6` | `tsc6` — used by `npm run typecheck:legacy`, and imported by typescript-eslint |
 
 TypeScript 7 is the native compiler; it no longer exports the JavaScript compiler API that
@@ -176,9 +176,14 @@ TypeScript 6 package under the bare specifier `typescript`. `@typescript/typescr
 repackage of TypeScript 6 whose binary is named `tsc6`, so the two never collide over
 `node_modules/.bin/tsc`.
 
-This is temporary. When typescript-eslint supports TypeScript 7, drop the aliases, restore a
-plain `typescript` dependency, remove `typecheck:legacy`, and delete the matching `packageRules`
-entry in `renovate.json`.
+typescript-eslint 8.76 added an experimental `tsgo` backend that runs type-aware rules on
+TypeScript 7.1, which it finds under the same `@typescript/native` name. It still needs TypeScript 6
+under `typescript`, though, and it ignores `parserOptions.project` in favor of the nearest
+`tsconfig.json`, which excludes the test files. So this repository keeps the classic backend.
+
+This is temporary. When typescript-eslint supports TypeScript 7 without TypeScript 6, drop the
+aliases, restore a plain `typescript` dependency, remove `typecheck:legacy`, and delete the
+matching `packageRules` entry in `renovate.json`.
 
 ### Testing
 
